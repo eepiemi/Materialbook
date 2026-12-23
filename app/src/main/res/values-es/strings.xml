@@ -36,4 +36,7 @@
     <string name="enable_download_button_on_media_view">Activar botón de descarga en vista de medios</string>
     <string name="enable_copy_to_clipboard_button_on_media_view">Activar botón de copiar al portapapeles en vista de medios</string>
     <string name="materialbook_settings">Configuración de Materialbook</string>
+    <string name="content_media_title">Contenido y multimedia</string>
+    <string name="layout_display_title">Diseño y pantalla</string>
+    <string name="appearance_title">Apariencia</string>
 </resources>

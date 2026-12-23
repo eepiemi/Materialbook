@@ -42,4 +42,7 @@
     <string name="materialbook_settings">Materialbook settings</string>
     <string name="support_my_work">Support my work! ☕</string>
     <string name="not_supported">Not supported</string>
+    <string name="content_media_title">Content &amp; media</string>
+    <string name="layout_display_title">Layout &amp; display</string>
+    <string name="appearance_title">Appearance</string>
 </resources>

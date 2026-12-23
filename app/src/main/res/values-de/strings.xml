@@ -29,4 +29,7 @@
     <string name="hide_sponsored_ads_from_your_feed">Gesponserte Werbung im Feed ausblenden</string>
     <string name="enable_download_button_on_media_view">Download-Button in Medienansicht aktivieren</string>
     <string name="materialbook_settings">Materialbook-Einstellungen</string>
+    <string name="content_media_title">Inhalte und Medien</string>
+    <string name="layout_display_title">Layout und Anzeige</string>
+    <string name="appearance_title">Darstellung</string>
 </resources>

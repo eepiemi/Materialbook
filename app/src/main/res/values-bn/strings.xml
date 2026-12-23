@@ -41,4 +41,7 @@
     <string name="enable_copy_to_clipboard_button_on_media_view">মিডিয়া ভিউ\'তে ‘কপি টু ক্লিপবোর্ড’ বাটন চালু করুন</string>
     <string name="support_my_work">আমার কাজকে সাপোর্ট করুন! ☕</string>
     <string name="not_supported">সাপোর্ট করে না</string>
+    <string name="content_media_title">কনটেন্ট ও মিডিয়া</string>
+    <string name="layout_display_title">লেআউট ও ডিসপ্লে</string>
+    <string name="appearance_title">অ্যাপিয়ারেন্স</string>
 </resources>

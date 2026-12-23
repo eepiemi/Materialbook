@@ -34,4 +34,7 @@
     <string name="material_you_title">Material You</string>
     <string name="image_copied_to_clipboard">圖片已複製到剪貼簿</string>
     <string name="copy_failed_invalid_data">複製失敗：資料無效</string>
+    <string name="content_media_title">內容與媒體</string>
+    <string name="layout_display_title">版面與顯示</string>
+    <string name="appearance_title">外觀</string>
 </resources>

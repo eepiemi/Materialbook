@@ -1,10 +1,15 @@
 package com.eepiemi.materialbook.ui.components.settings
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,7 +29,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -44,7 +52,9 @@ fun SettingsDialog(
     onDismiss: () -> Unit,
     onReload: () -> Unit
 ) {
-    val scrollState = rememberScrollState()
+    var page by rememberSaveable { mutableStateOf(SettingsPage.Main) }
+    val scrollStates = SettingsPage.entries.associateWith { rememberScrollState() }
+    val scrollState = scrollStates.getValue(page)
 
     Dialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -52,6 +62,10 @@ fun SettingsDialog(
     ) {
         val dialogWindowProvider = LocalView.current.parent as? DialogWindowProvider
         dialogWindowProvider?.window?.setDimAmount(0f)
+
+        BackHandler(enabled = page != SettingsPage.Main) {
+            page = page.parent
+        }
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -64,11 +78,13 @@ fun SettingsDialog(
                 ) {
                     IconButton(
                         modifier = Modifier.align(Alignment.TopStart).size(22.dp),
-                        onClick = { onDismiss() }
+                        onClick = {
+                            if (page == SettingsPage.Main) onDismiss() else page = page.parent
+                        }
                     ) { Icon(Icons.AutoMirrored.Default.ArrowBackIos, "back button") }
 
                     Text(
-                        stringResource(R.string.materialbook_settings),
+                        stringResource(page.title),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
@@ -77,7 +93,7 @@ fun SettingsDialog(
                 }
             },
             floatingActionButton = {
-                val isVisible by remember {
+                val isVisible by remember(scrollState) {
                     derivedStateOf {
                         scrollState.maxValue == 0 || scrollState.value < scrollState.maxValue
                     }
@@ -104,12 +120,27 @@ fun SettingsDialog(
                 }
             }
         ) { paddingValues ->
-            SettingsContent(
+            AnimatedContent(
+                targetState = page,
                 modifier = Modifier
-                    .padding(paddingValues)
-                    .verticalScroll(scrollState)
-                    .padding(16.dp)
-            )
+                    .fillMaxSize()
+                    .padding(paddingValues),
+                transitionSpec = {
+                    val direction = if (targetState == SettingsPage.Main) -1 else 1
+                    (slideInHorizontally { direction * it / 4 } + fadeIn()) togetherWith
+                            (slideOutHorizontally { -direction * it / 4 } + fadeOut())
+                },
+                label = "settings page"
+            ) { target ->
+                SettingsContent(
+                    page = target,
+                    onNavigate = { page = it },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollStates.getValue(target))
+                        .padding(16.dp)
+                )
+            }
         }
 
     }

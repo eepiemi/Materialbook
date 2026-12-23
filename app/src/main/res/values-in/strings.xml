@@ -41,4 +41,7 @@
     <string name="materialbook_settings">Pengaturan Materialbook</string>
     <string name="support_my_work">Dukung karya saya! ☕</string>
     <string name="not_supported">Tidak didukung</string>
+    <string name="content_media_title">Konten dan media</string>
+    <string name="layout_display_title">Tata letak dan tampilan</string>
+    <string name="appearance_title">Penampilan</string>
 </resources>

@@ -40,4 +40,7 @@
     <string name="materialbook_settings">إعدادات Materialbook</string>
     <string name="support_my_work">ادعمني! ☕</string>
     <string name="not_supported">غير مدعوم</string>
+    <string name="content_media_title">المحتوى والوسائط</string>
+    <string name="layout_display_title">التخطيط والعرض</string>
+    <string name="appearance_title">المظهر</string>
 </resources>

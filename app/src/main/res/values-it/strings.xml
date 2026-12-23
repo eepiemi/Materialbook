@@ -42,4 +42,7 @@
     <string name="materialbook_settings">Impostazioni Materialbook</string>
     <string name="support_my_work">Supporta il mio lavoro! ☕</string>
     <string name="not_supported">Non supportato</string>
+    <string name="content_media_title">Contenuti e media</string>
+    <string name="layout_display_title">Layout e schermo</string>
+    <string name="appearance_title">Aspetto</string>
 </resources>

@@ -41,4 +41,7 @@
     <string name="materialbook_settings">Ustawienia Materialbooka</string>
     <string name="support_my_work">Wesprzyj mnie! ☕</string>
     <string name="not_supported">Nieobsługiwane</string>
+    <string name="content_media_title">Treści i multimedia</string>
+    <string name="layout_display_title">Układ i wyświetlanie</string>
+    <string name="appearance_title">Wygląd</string>
 </resources>
