@@ -19,7 +19,7 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "com.eepiemi.materialbook"
-        minSdk = 23
+        minSdk = 26
         targetSdk = 36
         versionCode = 13
         versionName = "1.0.0"
@@ -46,6 +46,7 @@ extensions.configure<ApplicationExtension> {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

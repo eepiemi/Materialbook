@@ -43,48 +43,39 @@ class ClipboardBridge(private val context: Context) {
 
             val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                // Create a temporary file to hold the image
-                val cacheDir = File(context.cacheDir, "clipboard_images")
-                if (!cacheDir.exists()) {
-                    cacheDir.mkdirs()
-                }
-
-                // Clean up old cached images
-                cacheDir.listFiles()?.forEach { file ->
-                    if (System.currentTimeMillis() - file.lastModified() > 3600000) { // 1 hour
-                        file.delete()
-                    }
-                }
-
-                // Save as PNG for maximum compatibility across apps
-                val imageFile = File(cacheDir, "clipboard_${System.currentTimeMillis()}.png")
-                FileOutputStream(imageFile).use { outputStream ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
-                }
-
-                val contentUri: Uri = FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.fileprovider",
-                    imageFile
-                )
-
-                val clip = ClipData.newUri(context.contentResolver, "Image", contentUri)
-                clipboardManager.setPrimaryClip(clip)
-
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.image_copied_to_clipboard),
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else {
-                // For older versions, just show a message that it's not supported
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.clipboard_not_supported),
-                    Toast.LENGTH_SHORT
-                ).show()
+            // Create a temporary file to hold the image
+            val cacheDir = File(context.cacheDir, "clipboard_images")
+            if (!cacheDir.exists()) {
+                cacheDir.mkdirs()
             }
+
+            // Clean up old cached images
+            cacheDir.listFiles()?.forEach { file ->
+                if (System.currentTimeMillis() - file.lastModified() > 3600000) { // 1 hour
+                    file.delete()
+                }
+            }
+
+            // Save as PNG for maximum compatibility across apps
+            val imageFile = File(cacheDir, "clipboard_${System.currentTimeMillis()}.png")
+            FileOutputStream(imageFile).use { outputStream ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
+            }
+
+            val contentUri: Uri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                imageFile
+            )
+
+            val clip = ClipData.newUri(context.contentResolver, "Image", contentUri)
+            clipboardManager.setPrimaryClip(clip)
+
+            Toast.makeText(
+                context,
+                context.getString(R.string.image_copied_to_clipboard),
+                Toast.LENGTH_SHORT
+            ).show()
         }.onFailure {
             Toast.makeText(
                 context,
