@@ -29,7 +29,7 @@
     <string name="customize_feed">আইটেম দেখান বা হাইড করুন</string>
     <string name="hide_sponsored_ads_from_your_feed">ফিড থেকে স্পন্সরড বিজ্ঞাপন হাইড করুন</string>
     <string name="enable_download_button_on_media_view">মিডিয়া ভিউ\'তে ডাউনলোড বাটন চালু করুন</string>
-    <string name="materialbook_settings">Materialbook সেটিংস</string>
+    <string name="materialbook_settings">সেটিংস</string>
     <string name="copy_to_clipboard_title">ক্লিপবোর্ডে কপি করুন</string>
     <string name="image_copied_to_clipboard">ছবি ক্লিপবোর্ডে কপি করা হয়েছে</string>
     <string name="copy_failed_invalid_data">কপি করা যায়নি: ডেটা সঠিক নয়</string>

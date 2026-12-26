@@ -39,7 +39,7 @@
     <string name="hide_sponsored_ads_from_your_feed">Nascondi gli annunci sponsorizzati dal feed</string>
     <string name="enable_download_button_on_media_view">Abilita il pulsante di download nella vista contenuti multimediali</string>
     <string name="enable_copy_to_clipboard_button_on_media_view">Abilita il pulsante \'Copia negli appunti\' nella vista contenuti multimediali</string>
-    <string name="materialbook_settings">Impostazioni Materialbook</string>
+    <string name="materialbook_settings">Impostazioni</string>
     <string name="support_my_work">Supporta il mio lavoro! ☕</string>
     <string name="not_supported">Non supportato</string>
     <string name="content_media_title">Contenuti e media</string>

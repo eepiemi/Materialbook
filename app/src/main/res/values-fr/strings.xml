@@ -28,7 +28,7 @@
     <string name="customize_feed">Afficher ou masquer les éléments</string>
     <string name="hide_sponsored_ads_from_your_feed">Masquer les publicités sponsorisées dans le flux</string>
     <string name="enable_download_button_on_media_view">Activer le bouton de téléchargement sur la vue média</string>
-    <string name="materialbook_settings">Paramètres Materialbook</string>
+    <string name="materialbook_settings">Paramètres</string>
     <string name="content_media_title">Contenu et médias</string>
     <string name="layout_display_title">Mise en page et affichage</string>
     <string name="appearance_title">Apparence</string>

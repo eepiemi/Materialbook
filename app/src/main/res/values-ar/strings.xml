@@ -37,7 +37,7 @@
     <string name="hide_sponsored_ads_from_your_feed">إخفاء الإعلانات الممولة من الصفحة الرئيسية</string>
     <string name="enable_download_button_on_media_view">تفعيل زر التنزيل عند عرض الوسائط</string>
     <string name="enable_copy_to_clipboard_button_on_media_view">تفعيل زر النسخ للحافظة عند عرض الوسائط</string>
-    <string name="materialbook_settings">إعدادات Materialbook</string>
+    <string name="materialbook_settings">الإعدادات</string>
     <string name="support_my_work">ادعمني! ☕</string>
     <string name="not_supported">غير مدعوم</string>
     <string name="content_media_title">المحتوى والوسائط</string>

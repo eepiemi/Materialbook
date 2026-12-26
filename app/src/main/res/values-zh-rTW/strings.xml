@@ -29,7 +29,7 @@
     <string name="customize_feed">顯示或隱藏項目</string>
     <string name="hide_sponsored_ads_from_your_feed">隱藏動態中的廣告</string>
     <string name="enable_download_button_on_media_view">在媒體檢視中啟用下載按鈕</string>
-    <string name="materialbook_settings">Materialbook 設定</string>
+    <string name="materialbook_settings">設定</string>
     <string name="copy_to_clipboard_title">複製到剪貼簿</string>
     <string name="material_you_title">Material You</string>
     <string name="image_copied_to_clipboard">圖片已複製到剪貼簿</string>
