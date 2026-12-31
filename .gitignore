@@ -9,6 +9,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+key.properties
+*.jks
 
 # Android build outputs
 /build/
