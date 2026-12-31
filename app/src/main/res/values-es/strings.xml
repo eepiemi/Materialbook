@@ -8,6 +8,7 @@
     <string name="immersive_mode_title">Modo inmersivo</string>
     <string name="sticky_navbar_title">Barra de navegación fija</string>
     <string name="pinch_to_zoom_title"> pellizcar para hacer zoom</string>
+    <string name="material_you_title">Material You</string>
     <string name="amoled_black_title">Negro AMOLED</string>
     <string name="customize_feed_title">Personalizar feed</string>
     <string name="network_error_title">Conectar a la red</string>
@@ -26,6 +27,7 @@
     <string name="stories">Stories</string>
     <string name="people_you_may_know">Personas que puedes conocer</string>
     <string name="groups">Grupos</string>
+    <string name="enable_material_you_theming_for_facebook">Activar el tema Material You en Facebook</string>
     <string name="enable_pure_black_theme_for_amoled_displays">Activar tema negro puro. Requiere \'Modo oscuro\'.</string>
     <string name="keep_the_navigation_bar_visible_while_scrolling">Mantener la barra de navegación visible al desplazarse</string>
     <string name="hide_system_bars_for_a_fullscreen_experience">Ocultar barras del sistema para experiencia de pantalla completa</string>
@@ -36,6 +38,8 @@
     <string name="enable_download_button_on_media_view">Activar botón de descarga en vista de medios</string>
     <string name="enable_copy_to_clipboard_button_on_media_view">Activar botón de copiar al portapapeles en vista de medios</string>
     <string name="materialbook_settings">Configuración</string>
+    <string name="support_my_work">¡Apoya mi trabajo! ☕</string>
+    <string name="not_supported">No compatible</string>
     <string name="content_media_title">Contenido y multimedia</string>
     <string name="layout_display_title">Diseño y pantalla</string>
     <string name="appearance_title">Apariencia</string>
