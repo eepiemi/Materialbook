@@ -44,4 +44,33 @@
     <string name="content_media_title">Konten dan media</string>
     <string name="layout_display_title">Tata letak dan tampilan</string>
     <string name="appearance_title">Penampilan</string>
+    <string name="updates_title">Pembaruan</string>
+    <string name="check_on_start_title">Cek pembaruan saat aplikasi dibuka</string>
+    <string name="check_now_title">Cek pembaruan sekarang</string>
+    <string name="current_version">Versi saat ini: v%1$s</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_none">Aplikasi sudah versi terbaru</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan</string>
+    <string name="update_available_title">Pembaruan tersedia</string>
+    <string name="update_versions">v%1$s tersedia. Anda memakai v%2$s.</string>
+    <string name="update_downloading">Mengunduh…</string>
+    <string name="update_install">Perbarui</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_allow_install">Izinkan pemasangan dari Materialbook, lalu ketuk Perbarui lagi</string>
+    <string name="update_failed">Unduhan gagal, membuka di browser</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_emulate_update">Simulasikan dialog pembaruan</string>
+    <string name="debug_current_update">Pembaruan saat ini</string>
+    <string name="debug_parsing_test">Uji parsing</string>
+    <string name="debug_trigger">Jalankan</string>
+    <string name="newest_version">Versi terbaru: v%1$s</string>
+    <string name="update_delay_title">Penundaan pembaruan</string>
+    <string name="update_delay_description">Pembaruan baru ditawarkan saat aplikasi dibuka setelah berumur selama ini. Jika saya diretas, rilis berbahaya bisa membahayakan cookie Anda. Jeda ini memberi saya waktu untuk bertindak. Kurangi dengan risiko sendiri.</string>
+    <string name="update_delay_none">Tidak ada</string>
+    <plurals name="update_delay_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="other">Pembaruan ini belum berumur %d hari, sesuai penundaan di setelan Anda.</item>
+    </plurals>
 </resources>

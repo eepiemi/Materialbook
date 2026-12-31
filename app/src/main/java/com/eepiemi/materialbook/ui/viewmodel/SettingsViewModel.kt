@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.eepiemi.materialbook.data.local.SettingsDataStore
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.MATERIAL_YOU
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.AMOLED_BLACK
+import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.CHECK_UPDATES_ON_START
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.DESKTOP_LAYOUT
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.ENABLE_COPY_TO_CLIPBOARD
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.ENABLE_DOWNLOAD_CONTENT
@@ -15,9 +16,11 @@ import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.HIDE_REEL
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.HIDE_STORIES
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.HIDE_SUGGESTED
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.IMMERSIVE_MODE
+import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.LATEST_SEEN_VERSION
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.PINCH_TO_ZOOM
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.REMOVE_ADS
 import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.STICKY_NAVBAR
+import com.eepiemi.materialbook.data.local.SettingsDataStore.Companion.UPDATE_DELAY_DAYS
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -101,6 +104,21 @@ class SettingsViewModel(
     val hideGroups = dataStore.hideGroups.stateIn(
         scope = viewModelScope,
         initialValue = initialPrefs[HIDE_GROUPS] ?: false,
+        started = SharingStarted.WhileSubscribed()
+    )
+    val checkUpdatesOnStart = dataStore.checkUpdatesOnStart.stateIn(
+        scope = viewModelScope,
+        initialValue = initialPrefs[CHECK_UPDATES_ON_START] ?: true,
+        started = SharingStarted.WhileSubscribed()
+    )
+    val updateDelayDays = dataStore.updateDelayDays.stateIn(
+        scope = viewModelScope,
+        initialValue = initialPrefs[UPDATE_DELAY_DAYS] ?: 3,
+        started = SharingStarted.WhileSubscribed()
+    )
+    val latestSeenVersion = dataStore.latestSeenVersion.stateIn(
+        scope = viewModelScope,
+        initialValue = initialPrefs[LATEST_SEEN_VERSION],
         started = SharingStarted.WhileSubscribed()
     )
     val isRevertDesktop = dataStore.revertDesktop.stateIn(
@@ -190,6 +208,24 @@ class SettingsViewModel(
     fun setHideGroups(hideGroups: Boolean) {
         viewModelScope.launch {
             dataStore.setHideGroups(hideGroups)
+        }
+    }
+
+    fun setCheckUpdatesOnStart(check: Boolean) {
+        viewModelScope.launch {
+            dataStore.setCheckUpdatesOnStart(check)
+        }
+    }
+
+    fun setUpdateDelayDays(days: Int) {
+        viewModelScope.launch {
+            dataStore.setUpdateDelayDays(days)
+        }
+    }
+
+    fun setLatestSeenVersion(version: String) {
+        viewModelScope.launch {
+            dataStore.setLatestSeenVersion(version)
         }
     }
 

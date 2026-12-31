@@ -27,6 +27,7 @@ data class SettingsItem(
     val title: String,
     val supportingText: String? = null,
     val isActive: Boolean? = null,
+    val showChevron: Boolean = true,
     val onClick: () -> Unit,
 )
 
@@ -70,7 +71,7 @@ fun SettingsItem(
                 onCheckedChange = { item.onClick() },
                 modifier = Modifier
             )
-        } else {
+        } else if (item.showChevron) {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.KeyboardArrowRight,
                 contentDescription = null,

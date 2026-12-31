@@ -51,6 +51,10 @@ extensions.configure<ApplicationExtension> {
         compose = true
         buildConfig = true
     }
+
+    androidResources {
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {

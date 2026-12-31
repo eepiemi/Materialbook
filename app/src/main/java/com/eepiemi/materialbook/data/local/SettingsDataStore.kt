@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.map
@@ -26,6 +28,9 @@ class SettingsDataStore(private val context: Context) {
         val HIDE_STORIES = booleanPreferencesKey("hide_stories")
         val HIDE_PEOPLE_YOU_MAY_KNOW = booleanPreferencesKey("hide_people_you_may_know")
         val HIDE_GROUPS = booleanPreferencesKey("hide_groups")
+        val CHECK_UPDATES_ON_START = booleanPreferencesKey("check_updates_on_start")
+        val UPDATE_DELAY_DAYS = intPreferencesKey("update_delay_days")
+        val LATEST_SEEN_VERSION = stringPreferencesKey("latest_seen_version")
         val isRevertDesktop = booleanPreferencesKey("is_revert_desktop")
     }
 
@@ -104,5 +109,20 @@ class SettingsDataStore(private val context: Context) {
     val hideGroups = context.dataStore.data.map { it[HIDE_GROUPS] ?: false }
     suspend fun setHideGroups(hideGroups: Boolean) {
         context.dataStore.edit { it[HIDE_GROUPS] = hideGroups }
+    }
+
+    val checkUpdatesOnStart = context.dataStore.data.map { it[CHECK_UPDATES_ON_START] ?: true }
+    suspend fun setCheckUpdatesOnStart(check: Boolean) {
+        context.dataStore.edit { it[CHECK_UPDATES_ON_START] = check }
+    }
+
+    val updateDelayDays = context.dataStore.data.map { it[UPDATE_DELAY_DAYS] ?: 3 }
+    suspend fun setUpdateDelayDays(days: Int) {
+        context.dataStore.edit { it[UPDATE_DELAY_DAYS] = days }
+    }
+
+    val latestSeenVersion = context.dataStore.data.map { it[LATEST_SEEN_VERSION] }
+    suspend fun setLatestSeenVersion(version: String) {
+        context.dataStore.edit { it[LATEST_SEEN_VERSION] = version }
     }
 }

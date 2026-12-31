@@ -45,4 +45,37 @@
     <string name="content_media_title">Contenuti e media</string>
     <string name="layout_display_title">Layout e schermo</string>
     <string name="appearance_title">Aspetto</string>
+    <string name="updates_title">Aggiornamenti</string>
+    <string name="check_on_start_title">Cerca aggiornamenti all’avvio</string>
+    <string name="check_now_title">Cerca aggiornamenti ora</string>
+    <string name="current_version">Versione attuale: v%1$s</string>
+    <string name="update_checking">Ricerca in corso…</string>
+    <string name="update_none">L’app è aggiornata</string>
+    <string name="update_check_failed">Impossibile cercare aggiornamenti</string>
+    <string name="update_available_title">Aggiornamento disponibile</string>
+    <string name="update_versions">È disponibile la v%1$s. Hai la v%2$s.</string>
+    <string name="update_downloading">Download in corso…</string>
+    <string name="update_install">Aggiorna</string>
+    <string name="update_later">Più tardi</string>
+    <string name="update_allow_install">Consenti le installazioni da Materialbook, poi tocca di nuovo Aggiorna</string>
+    <string name="update_failed">Download non riuscito, apertura nel browser</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_emulate_update">Simula finestra di aggiornamento</string>
+    <string name="debug_current_update">Aggiornamento attuale</string>
+    <string name="debug_parsing_test">Test di parsing</string>
+    <string name="debug_trigger">Avvia</string>
+    <string name="newest_version">Ultima versione: v%1$s</string>
+    <string name="update_delay_title">Ritardo aggiornamenti</string>
+    <string name="update_delay_description">Gli aggiornamenti vengono proposti all’avvio solo dopo questo tempo. Se venissi hackerato, una versione dannosa potrebbe compromettere i tuoi cookie. Questo mi dà il tempo di reagire. Riducilo a tua discrezione.</string>
+    <string name="update_delay_none">Nessuno</string>
+    <plurals name="update_delay_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="one">Questo aggiornamento non ha ancora %d giorno, il ritardo scelto nelle impostazioni.</item>
+        <item quantity="many">Questo aggiornamento non ha ancora %d giorni, il ritardo scelto nelle impostazioni.</item>
+        <item quantity="other">Questo aggiornamento non ha ancora %d giorni, il ritardo scelto nelle impostazioni.</item>
+    </plurals>
 </resources>

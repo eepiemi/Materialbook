@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
+import com.eepiemi.materialbook.ui.components.update.StartupUpdateCheck
 import com.eepiemi.materialbook.ui.screens.MaterialbookWebView
 import com.eepiemi.materialbook.ui.theme.MaterialbookTheme
 
@@ -17,6 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val intentUrl = intent?.data?.toString()
             MaterialbookTheme {
+                StartupUpdateCheck()
                 MaterialbookWebView(
                     url = intentUrl
                         ?: "https://facebook.com/"

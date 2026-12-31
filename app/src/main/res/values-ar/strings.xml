@@ -43,4 +43,43 @@
     <string name="content_media_title">المحتوى والوسائط</string>
     <string name="layout_display_title">التخطيط والعرض</string>
     <string name="appearance_title">المظهر</string>
+    <string name="updates_title">التحديثات</string>
+    <string name="check_on_start_title">البحث عن تحديثات عند بدء التشغيل</string>
+    <string name="check_now_title">البحث عن تحديثات الآن</string>
+    <string name="current_version">الإصدار الحالي: v%1$s</string>
+    <string name="update_checking">جارٍ البحث…</string>
+    <string name="update_none">لديك أحدث إصدار</string>
+    <string name="update_check_failed">تعذّر البحث عن تحديثات</string>
+    <string name="update_available_title">يتوفر تحديث</string>
+    <string name="update_versions">الإصدار v%1$s متوفر. لديك v%2$s.</string>
+    <string name="update_downloading">جارٍ التنزيل…</string>
+    <string name="update_install">تحديث</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_allow_install">اسمح لتطبيق Materialbook بالتثبيت، ثم اضغط على «تحديث» مجددًا</string>
+    <string name="update_failed">فشل التنزيل، جارٍ الفتح في المتصفح</string>
+    <string name="debug_title">تصحيح الأخطاء</string>
+    <string name="debug_emulate_update">محاكاة نافذة التحديث</string>
+    <string name="debug_current_update">التحديث الحالي</string>
+    <string name="debug_parsing_test">اختبار التحليل</string>
+    <string name="debug_trigger">تشغيل</string>
+    <string name="newest_version">أحدث إصدار: v%1$s</string>
+    <string name="update_delay_title">تأخير التحديث</string>
+    <string name="update_delay_description">لا تُعرض التحديثات عند بدء التشغيل إلا بعد مرور هذه المدة على نشرها. إذا تعرّضتُ للاختراق يومًا، فقد يعرّض إصدار خبيث ملفات تعريف الارتباط لديك للخطر. الهدف من ذلك منحي وقتًا للتصرف. قلّل المدة على مسؤوليتك.</string>
+    <string name="update_delay_none">بلا</string>
+    <plurals name="update_delay_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">%d يوم</item>
+        <item quantity="two">%d يوم</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="zero">لم يمضِ على هذا التحديث %d يوم بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+        <item quantity="one">لم يمضِ على هذا التحديث %d يوم بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+        <item quantity="two">لم يمضِ على هذا التحديث %d يوم بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+        <item quantity="few">لم يمضِ على هذا التحديث %d أيام بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+        <item quantity="many">لم يمضِ على هذا التحديث %d يومًا بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+        <item quantity="other">لم يمضِ على هذا التحديث %d يوم بعد، وهي مدة التأخير المحددة في إعداداتك.</item>
+    </plurals>
 </resources>

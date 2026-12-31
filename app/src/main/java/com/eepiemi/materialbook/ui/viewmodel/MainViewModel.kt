@@ -7,9 +7,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eepiemi.materialbook.R
-import com.eepiemi.materialbook.utils.Script
-import com.eepiemi.materialbook.utils.fetchScripts
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
 class MainViewModel(
@@ -39,30 +39,27 @@ class MainViewModel(
         settings: SettingsViewModel
     ) {
         val scripts = listOf(
-            Script(true, R.raw.scripts, "scripts.js"), // always apply
-            Script(settings.removeAds.value, R.raw.adblock, "adblock.js"),
-            Script(settings.enableDownloadContent.value, R.raw.download_content, "download_content.js"),
-            Script(settings.enableCopyToClipboard.value, R.raw.copy_to_clipboard, "copy_to_clipboard.js"),
-            Script(settings.stickyNavbar.value, R.raw.sticky_navbar, "sticky_navbar.js"),
-            Script(!settings.pinchToZoom.value, R.raw.pinch_to_zoom, "pinch_to_zoom.js"),
-            Script(settings.materialYou.value, R.raw.material_you, "material_you.js"),
-            Script(settings.amoledBlack.value, R.raw.amoled_black, "amoled_black.js"),
-            Script(settings.hideSuggested.value, R.raw.hide_suggested, "hide_suggested.js"),
-            Script(settings.hideReels.value, R.raw.hide_reels, "hide_reels.js"),
-            Script(settings.hideStories.value, R.raw.hide_stories, "hide_stories.js"),
-            Script(settings.hidePeopleYouMayKnow.value, R.raw.hide_pymk, "hide_pymk.js"),
-            Script(settings.hideGroups.value, R.raw.hide_groups, "hide_groups.js")
+            true to R.raw.scripts,
+            settings.removeAds.value to R.raw.adblock,
+            settings.enableDownloadContent.value to R.raw.download_content,
+            settings.enableCopyToClipboard.value to R.raw.copy_to_clipboard,
+            settings.stickyNavbar.value to R.raw.sticky_navbar,
+            !settings.pinchToZoom.value to R.raw.pinch_to_zoom,
+            settings.materialYou.value to R.raw.material_you,
+            settings.amoledBlack.value to R.raw.amoled_black,
+            settings.hideSuggested.value to R.raw.hide_suggested,
+            settings.hideReels.value to R.raw.hide_reels,
+            settings.hideStories.value to R.raw.hide_stories,
+            settings.hidePeopleYouMayKnow.value to R.raw.hide_pymk,
+            settings.hideGroups.value to R.raw.hide_groups
         )
 
         viewModelScope.launch {
-            _scripts.value =
-                fetchScripts(
-                    scripts = scripts,
-                    fallbackContent = { resId ->
-                        resources.openRawResource(resId).bufferedReader()
-                            .use { it.readText() }
-                    }
-                )
+            _scripts.value = withContext(Dispatchers.IO) {
+                scripts.filter { it.first }.joinToString("\n") { [_, id] ->
+                    resources.openRawResource(id).bufferedReader().use { it.readText() }
+                }
+            }
         }
     }
 

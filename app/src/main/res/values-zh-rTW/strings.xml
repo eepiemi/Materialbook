@@ -37,4 +37,33 @@
     <string name="content_media_title">內容與媒體</string>
     <string name="layout_display_title">版面與顯示</string>
     <string name="appearance_title">外觀</string>
+    <string name="updates_title">更新</string>
+    <string name="check_on_start_title">啟動時檢查更新</string>
+    <string name="check_now_title">立即檢查更新</string>
+    <string name="current_version">目前版本：v%1$s</string>
+    <string name="update_checking">檢查中…</string>
+    <string name="update_none">已是最新版本</string>
+    <string name="update_check_failed">無法檢查更新</string>
+    <string name="update_available_title">有可用的更新</string>
+    <string name="update_versions">v%1$s 已推出，你目前使用 v%2$s。</string>
+    <string name="update_downloading">下載中…</string>
+    <string name="update_install">更新</string>
+    <string name="update_later">稍後</string>
+    <string name="update_allow_install">請允許 Materialbook 安裝應用程式，然後再次輕觸「更新」</string>
+    <string name="update_failed">下載失敗，正在以瀏覽器開啟</string>
+    <string name="debug_title">偵錯</string>
+    <string name="debug_emulate_update">模擬更新對話方塊</string>
+    <string name="debug_current_update">目前的更新</string>
+    <string name="debug_parsing_test">解析測試</string>
+    <string name="debug_trigger">觸發</string>
+    <string name="newest_version">最新版本：v%1$s</string>
+    <string name="update_delay_title">更新延遲</string>
+    <string name="update_delay_description">更新發布滿這段時間後，才會在啟動時提示。萬一我遭到入侵，惡意版本可能危及你的 Cookie。這段緩衝能讓我有時間應變。如要縮短，請自行斟酌。</string>
+    <string name="update_delay_none">無</string>
+    <plurals name="update_delay_days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="other">此更新發布尚未滿 %d 天（你在設定中指定的延遲時間）。</item>
+    </plurals>
 </resources>

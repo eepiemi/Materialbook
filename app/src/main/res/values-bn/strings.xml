@@ -44,4 +44,35 @@
     <string name="content_media_title">কনটেন্ট ও মিডিয়া</string>
     <string name="layout_display_title">লেআউট ও ডিসপ্লে</string>
     <string name="appearance_title">অ্যাপিয়ারেন্স</string>
+    <string name="updates_title">আপডেট</string>
+    <string name="check_on_start_title">চালুর সময় আপডেট খুঁজুন</string>
+    <string name="check_now_title">এখনই আপডেট খুঁজুন</string>
+    <string name="current_version">বর্তমান সংস্করণ: v%1$s</string>
+    <string name="update_checking">খোঁজা হচ্ছে…</string>
+    <string name="update_none">আপনার অ্যাপ আপ টু ডেট</string>
+    <string name="update_check_failed">আপডেট খোঁজা যায়নি</string>
+    <string name="update_available_title">আপডেট পাওয়া যাচ্ছে</string>
+    <string name="update_versions">v%1$s পাওয়া যাচ্ছে। আপনার আছে v%2$s।</string>
+    <string name="update_downloading">ডাউনলোড হচ্ছে…</string>
+    <string name="update_install">আপডেট করুন</string>
+    <string name="update_later">পরে</string>
+    <string name="update_allow_install">Materialbook থেকে ইনস্টল করার অনুমতি দিন, তারপর আবার আপডেট করুন ট্যাপ করুন</string>
+    <string name="update_failed">ডাউনলোড ব্যর্থ, ব্রাউজারে খোলা হচ্ছে</string>
+    <string name="debug_title">ডিবাগ</string>
+    <string name="debug_emulate_update">আপডেট ডায়ালগ অনুকরণ</string>
+    <string name="debug_current_update">বর্তমান আপডেট</string>
+    <string name="debug_parsing_test">পার্সিং পরীক্ষা</string>
+    <string name="debug_trigger">চালান</string>
+    <string name="newest_version">সর্বশেষ সংস্করণ: v%1$s</string>
+    <string name="update_delay_title">আপডেটে বিলম্ব</string>
+    <string name="update_delay_description">আপডেট এতটা পুরোনো হলে তবেই চালুর সময় দেখানো হবে। আমি কখনো হ্যাক হলে, ক্ষতিকর কোনো রিলিজ আপনার কুকি ফাঁস করতে পারে। এই বিলম্ব আমাকে ব্যবস্থা নেওয়ার সময় দেয়। কমালে নিজ দায়িত্বে কমান।</string>
+    <string name="update_delay_none">নেই</string>
+    <plurals name="update_delay_days">
+        <item quantity="one">%d দিন</item>
+        <item quantity="other">%d দিন</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="one">এই আপডেটের বয়স এখনও %d দিন হয়নি, যা আপনার সেটিংসে নির্ধারিত বিলম্ব।</item>
+        <item quantity="other">এই আপডেটের বয়স এখনও %d দিন হয়নি, যা আপনার সেটিংসে নির্ধারিত বিলম্ব।</item>
+    </plurals>
 </resources>

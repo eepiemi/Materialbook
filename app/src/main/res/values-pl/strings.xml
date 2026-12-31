@@ -44,4 +44,39 @@
     <string name="content_media_title">Treści i multimedia</string>
     <string name="layout_display_title">Układ i wyświetlanie</string>
     <string name="appearance_title">Wygląd</string>
+    <string name="updates_title">Aktualizacje</string>
+    <string name="check_on_start_title">Sprawdzaj aktualizacje przy starcie</string>
+    <string name="check_now_title">Sprawdź aktualizacje teraz</string>
+    <string name="current_version">Obecna wersja: v%1$s</string>
+    <string name="update_checking">Sprawdzanie…</string>
+    <string name="update_none">Masz najnowszą wersję</string>
+    <string name="update_check_failed">Nie udało się sprawdzić aktualizacji</string>
+    <string name="update_available_title">Dostępna aktualizacja</string>
+    <string name="update_versions">Dostępna jest wersja v%1$s. Masz v%2$s.</string>
+    <string name="update_downloading">Pobieranie…</string>
+    <string name="update_install">Aktualizuj</string>
+    <string name="update_later">Później</string>
+    <string name="update_allow_install">Zezwól na instalowanie z Materialbook, a potem ponownie dotknij Aktualizuj</string>
+    <string name="update_failed">Pobieranie nieudane, otwieranie w przeglądarce</string>
+    <string name="debug_title">Debugowanie</string>
+    <string name="debug_emulate_update">Emuluj okno aktualizacji</string>
+    <string name="debug_current_update">Bieżąca aktualizacja</string>
+    <string name="debug_parsing_test">Test parsowania</string>
+    <string name="debug_trigger">Uruchom</string>
+    <string name="newest_version">Najnowsza wersja: v%1$s</string>
+    <string name="update_delay_title">Opóźnienie aktualizacji</string>
+    <string name="update_delay_description">Aktualizacje są proponowane przy starcie dopiero po upływie tego czasu. Jeśli kiedyś ktoś się do mnie włamie na konto, złośliwe wydanie może przejąć twoje ciasteczka. To daje mi czas na reakcję. Skracasz na własną odpowiedzialność.</string>
+    <string name="update_delay_none">Brak</string>
+    <plurals name="update_delay_days">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="one">Ta aktualizacja nie ma jeszcze %d dnia, czyli tyle, ile wynosi opóźnienie w ustawieniach.</item>
+        <item quantity="few">Ta aktualizacja nie ma jeszcze %d dni, czyli tyle, ile wynosi opóźnienie w ustawieniach.</item>
+        <item quantity="many">Ta aktualizacja nie ma jeszcze %d dni, czyli tyle, ile wynosi opóźnienie w ustawieniach.</item>
+        <item quantity="other">Ta aktualizacja nie ma jeszcze %d dnia, czyli tyle, ile wynosi opóźnienie w ustawieniach.</item>
+    </plurals>
 </resources>

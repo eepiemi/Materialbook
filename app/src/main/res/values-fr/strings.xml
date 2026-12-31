@@ -32,4 +32,37 @@
     <string name="content_media_title">Contenu et médias</string>
     <string name="layout_display_title">Mise en page et affichage</string>
     <string name="appearance_title">Apparence</string>
+    <string name="updates_title">Mises à jour</string>
+    <string name="check_on_start_title">Rechercher des mises à jour au démarrage</string>
+    <string name="check_now_title">Rechercher des mises à jour</string>
+    <string name="current_version">Version actuelle : v%1$s</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_none">Vous êtes à jour</string>
+    <string name="update_check_failed">Impossible de rechercher des mises à jour</string>
+    <string name="update_available_title">Mise à jour disponible</string>
+    <string name="update_versions">La v%1$s est disponible. Vous avez la v%2$s.</string>
+    <string name="update_downloading">Téléchargement…</string>
+    <string name="update_install">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_allow_install">Autorisez les installations depuis Materialbook, puis touchez à nouveau Mettre à jour</string>
+    <string name="update_failed">Échec du téléchargement, ouverture dans le navigateur</string>
+    <string name="debug_title">Débogage</string>
+    <string name="debug_emulate_update">Simuler la fenêtre de mise à jour</string>
+    <string name="debug_current_update">Mise à jour actuelle</string>
+    <string name="debug_parsing_test">Test d’analyse</string>
+    <string name="debug_trigger">Lancer</string>
+    <string name="newest_version">Dernière version : v%1$s</string>
+    <string name="update_delay_title">Délai de mise à jour</string>
+    <string name="update_delay_description">Les mises à jour ne sont proposées au démarrage qu’une fois cet âge atteint. Si je me fais pirater, une version malveillante pourrait compromettre vos cookies. Ce délai me laisse le temps de réagir. Réduisez-le à vos risques.</string>
+    <string name="update_delay_none">Aucun</string>
+    <plurals name="update_delay_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="one">Cette mise à jour n’a pas encore %d jour, le délai défini dans vos paramètres.</item>
+        <item quantity="many">Cette mise à jour n’a pas encore %d jours, le délai défini dans vos paramètres.</item>
+        <item quantity="other">Cette mise à jour n’a pas encore %d jours, le délai défini dans vos paramètres.</item>
+    </plurals>
 </resources>

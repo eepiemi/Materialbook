@@ -45,4 +45,35 @@
     <string name="content_media_title">Content &amp; media</string>
     <string name="layout_display_title">Layout &amp; display</string>
     <string name="appearance_title">Appearance</string>
+    <string name="updates_title">Updates</string>
+    <string name="check_on_start_title">Check for updates on start</string>
+    <string name="check_now_title">Check for updates now</string>
+    <string name="current_version">Current version: v%1$s</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_none">You\'re up to date</string>
+    <string name="update_check_failed">Couldn\'t check for updates</string>
+    <string name="update_available_title">Update available</string>
+    <string name="update_versions">v%1$s is available. You have v%2$s.</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_allow_install">Allow installs from Materialbook, then tap Update again</string>
+    <string name="update_failed">Download failed, opening in browser</string>
+    <string name="debug_title">Debug</string>
+    <string name="debug_emulate_update">Emulate update dialog</string>
+    <string name="debug_current_update">Current update</string>
+    <string name="debug_parsing_test">Parsing test</string>
+    <string name="debug_trigger">Trigger</string>
+    <string name="newest_version">Newest version: v%1$s</string>
+    <string name="update_delay_title">Update delay</string>
+    <string name="update_delay_description">Only offer updates on start once they are this old. If I ever get hacked, a malicious release could compromise your cookies. This is meant to give me time to react. Lower at your own discretion.</string>
+    <string name="update_delay_none">None</string>
+    <plurals name="update_delay_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="update_too_new">
+        <item quantity="one">This update is not yet %d day old, the delay set in your settings.</item>
+        <item quantity="other">This update is not yet %d days old, the delay set in your settings.</item>
+    </plurals>
 </resources>

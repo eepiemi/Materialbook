@@ -15,9 +15,11 @@ import androidx.compose.material.icons.filled.Padding
 import androidx.compose.material.icons.filled.Try
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.DesktopWindows
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.PermMedia
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Palette
@@ -35,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eepiemi.materialbook.BuildConfig
 import com.eepiemi.materialbook.R
 import com.eepiemi.materialbook.ui.viewmodel.SettingsViewModel
 import com.eepiemi.materialbook.utils.rememberAutoDesktop
@@ -103,9 +106,27 @@ fun SettingsContent(
                                 stringResource(R.string.amoled_black_title),
                             ).joinToString(),
                             onClick = { onNavigate(SettingsPage.Appearance) }
+                        ),
+                        SettingsItem(
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(SettingsPage.Updates.title),
+                            supportingText = stringResource(R.string.current_version, BuildConfig.VERSION_NAME),
+                            onClick = { onNavigate(SettingsPage.Updates) }
                         )
                     )
                 )
+
+                if (BuildConfig.DEBUG) {
+                    SettingsGroup(
+                        items = listOf(
+                            SettingsItem(
+                                icon = Icons.Outlined.BugReport,
+                                title = stringResource(SettingsPage.Debug.title),
+                                onClick = { onNavigate(SettingsPage.Debug) }
+                            )
+                        )
+                    )
+                }
 
                 Box(modifier = Modifier.fillMaxWidth()) {
                     TextButton(
@@ -154,6 +175,10 @@ fun SettingsContent(
             }
 
             SettingsPage.CustomizeFeed -> FeedSettings(viewModel)
+
+            SettingsPage.Updates -> UpdateSettings(viewModel)
+
+            SettingsPage.Debug -> if (BuildConfig.DEBUG) DebugSettings()
 
             SettingsPage.LayoutDisplay -> {
                 SettingsGroup(
