@@ -35,13 +35,21 @@
 </h2>
 
 *  Implements Material You theming for:
-    *  The facebook app itself
+    *  The facebook site itself
     *  The app icon
-    *  The settings page
-    *  The "No internet" screen
-*  Fixes AMOLED Black
-*  Makes the splash screen and the "No internet" screen AMOLED Black
-*  Changes some minor things for aesthetics purposes
+    *  The various app pages
+*  Fixes various things like:
+    * AMOLED Black
+    * Ad blocking
+    * Reels hiding
+    * Link opening
+    * App restarts when rotating
+*  Changes various things for aesthetics/modernization purposes like:
+    * Splitting settings into subpages
+    * Adding predictive back animations support
+    * Small things such as padding, element hold effects, etc.
+*  Replaces remote scripts fetching with an in-app updater
+*  And more!
 
 <h2 align="middle">
     ⚙️ Features
@@ -62,24 +70,6 @@ If enabled, the app:
 *  And more!
 
 <h2 align="middle">
-    🛠️ Setup
-</h2>
-
-1.  **Clone the repository**
-    * In Android Studio:
-        * File > New > Project from Version Control
-        * Paste `https://github.com/eepiemi/Materialbook.git` and clone.
-    * Or via terminal:
-    ```
-    git clone https://github.com/eepiemi/Materialbook.git
-    cd Materialbook
-    ``` 
-2.  **Open in Android Studio.** (only if cloned via terminal)
-    * Select Open an Existing Project and choose the cloned folder.
-3.  **Sync the project** to download dependencies.
-4.  **Run the app** in a device or emulator.
-
-<h2 align="middle">
     💗 Acknowledgement
 </h2>
 
@@ -98,3 +88,22 @@ If enabled, the app:
 <a href="https://github.com/eepiemi/Materialbook/graphs/contributors">
     <img alt="Contributors" src="https://contrib.rocks/image?repo=eepiemi/Materialbook" width="100%"/>
 </a>
+
+<details>
+<summary><strong>Setup and development</strong></summary>
+
+1.  **Clone the repository**
+    * In Android Studio:
+        * File > New > Project from Version Control
+        * Paste `https://github.com/eepiemi/Materialbook.git` and clone.
+    * Or via terminal:
+    ```
+    git clone https://github.com/eepiemi/Materialbook.git
+    cd Materialbook
+    ```
+2.  **Open in Android Studio.** (only if cloned via terminal)
+    * Select Open an Existing Project and choose the cloned folder.
+3.  **Sync the project** to download dependencies.
+4.  **Run the app** in a device or emulator.
+
+</details>
