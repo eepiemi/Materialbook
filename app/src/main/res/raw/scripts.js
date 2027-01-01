@@ -268,9 +268,41 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 // Hold Effect Script
 (function() {
-  const style = document.createElement('style');
-  style.innerHTML = '* { -webkit-tap-highlight-color: rgba(180, 180, 180, 0.35); }';
-  document.head.appendChild(style);
+  function updateTapHighlight() {
+    const style = document.createElement('style');
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const content = meta?.getAttribute('content')?.toLowerCase().trim();
+
+    const colors = {
+      amoled: '0, 0, 0',
+      dark: '36, 36, 36',
+      light: '255, 255, 255'
+    };
+
+    const theme =
+      content === '#000000' ? 'amoled' :
+      content === '#242526' ? 'dark' : 'light';
+
+    style.textContent = `* {
+        -webkit-tap-highlight-color: rgba(${colors[theme]}, 0.20);
+    }`;
+
+    document.head.appendChild(style);
+  }
+
+  updateTapHighlight();
+
+  const highlightObserver = new MutationObserver(updateTapHighlight);
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  if (meta) {
+    highlightObserver.observe(meta, {
+      attributes: true,
+      attributeFilter: ['content']
+    });
+  }
 })();
 
 
