@@ -23,6 +23,7 @@
         <activity
             android:name=".MainActivity"
             android:configChanges="screenLayout|orientation|screenSize|keyboard|keyboardHidden|smallestScreenSize"
+            android:launchMode="singleTask"
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize"
             android:exported="true"
@@ -41,13 +42,23 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="https" />
+                <data android:host="facebook.com" />
+                <data android:scheme="https" />
                 <data android:host="www.facebook.com" />
                 <data android:scheme="https" />
                 <data android:host="m.facebook.com" />
                 <data android:scheme="https" />
+                <data android:host="l.facebook.com" />
+                <data android:scheme="https" />
+                <data android:host="lm.facebook.com" />
+                <data android:scheme="https" />
                 <data android:host="fb.watch" />
                 <data android:scheme="https" />
-                <data android:host="facebook.com" />
+                <data android:host="www.fb.watch" />
+                <data android:scheme="https" />
+                <data android:host="fb.com" />
+                <data android:scheme="https" />
+                <data android:host="www.fb.com" />
             </intent-filter>
 
         </activity>

@@ -1,6 +1,7 @@
 package com.eepiemi.materialbook.ui.screens
 
 import android.content.Intent
+import android.util.Log
 import android.view.View
 import android.webkit.CookieManager
 import android.widget.Toast
@@ -36,6 +37,7 @@ import com.multiplatform.webview.web.WebView
 import com.multiplatform.webview.web.rememberSaveableWebViewState
 import com.multiplatform.webview.web.rememberWebViewNavigator
 import com.eepiemi.materialbook.R
+import com.eepiemi.materialbook.BuildConfig
 import com.eepiemi.materialbook.ui.components.NetworkErrorDialog
 import com.eepiemi.materialbook.ui.components.settings.SettingsDialog
 import com.eepiemi.materialbook.ui.viewmodel.MainViewModel
@@ -64,10 +66,30 @@ fun MaterialbookWebView(
     val state = rememberSaveableWebViewState(url)
     val navigator = rememberWebViewNavigator(
         requestInterceptor = ExternalRequestInterceptor { externalUrl ->
-            val intent = Intent(Intent.ACTION_VIEW, externalUrl.toUri())
+            if (BuildConfig.DEBUG) {
+                Log.d("MaterialbookWebView", "Intercepted URL: $externalUrl")
+            }
             runCatching {
+                val intent = if (externalUrl.startsWith("intent:")) {
+                    Intent.parseUri(externalUrl, Intent.URI_INTENT_SCHEME).apply {
+                        addCategory(Intent.CATEGORY_BROWSABLE)
+                        component = null
+                        selector = null
+                    }
+                } else {
+                    Intent(Intent.ACTION_VIEW, externalUrl.toUri())
+                }
+
                 context.startActivity(intent)
             }.onFailure {
+                if (BuildConfig.DEBUG) {
+                    Log.e(
+                        "MaterialbookWebView",
+                        "Failed to open URL: $externalUrl",
+                        it
+                    )
+                }
+
                 Toast.makeText(
                     context,
                     resources.getString(R.string.not_supported),
@@ -77,9 +99,19 @@ fun MaterialbookWebView(
         }
     )
 
+    val initialUrl = rememberSaveable { mutableStateOf(url) }
+
     LaunchedEffect(navigator) {
-        val bundle = state.viewState
-        if (bundle == null) {
+        if (state.viewState == null) {
+            navigator.loadUrl(url)
+        } else {
+            navigator.reload()
+        }
+    }
+
+    LaunchedEffect(url) {
+        if (url != initialUrl.value) {
+            initialUrl.value = url
             navigator.loadUrl(url)
         }
     }

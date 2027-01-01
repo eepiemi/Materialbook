@@ -1,34 +1,50 @@
 package com.eepiemi.materialbook.utils
 
-import java.net.URL
-import java.net.URLDecoder
-import java.net.URLEncoder
+import android.util.Log
+import androidx.core.net.toUri
+import com.eepiemi.materialbook.BuildConfig
 
 fun fbRedirectSanitizer(link: String): String {
     try {
-        var url = URL(link)
+        var uri = link.toUri()
 
-        if (url.host == "l.facebook.com" && url.path == "/l.php") {
-            val params = url.query.split("&").associate {
-                val (key, value) = it.split("=", limit = 2)
-                key to URLDecoder.decode(value, "UTF-8")
-            }
-            url = URL(params["u"] ?: return link)
+        if (BuildConfig.DEBUG) {
+            Log.d("MaterialbookWebView", "URL: ${uri}")
+            Log.d("MaterialbookWebView", "Raw query: ${uri.query}")
+            Log.d("MaterialbookWebView", "Scope: ${uri.getQueryParameter("scope")}")
         }
 
-        val params = url.query?.split("&")
-            ?.filter { !it.startsWith("fbclid=") }
-            ?.joinToString("&") { param ->
-                val (key, value) = param.split("=", limit = 2)
-                "$key=${URLEncoder.encode(value, "UTF-8")}"
-            }
+        if (uri.host?.lowercase() in redirectHosts && uri.path == "/l.php") {
+            val redirect = uri.getQueryParameter("u")?.toUri()
 
-        return buildString {
-            append("${url.protocol}://${url.host}")
-            if (url.port != -1 && url.port != url.defaultPort) append(":${url.port}")
-            append(url.path)
-            if (!params.isNullOrBlank()) append("?").append(params)
+            if (redirect?.scheme == "http" || redirect?.scheme == "https") {
+                uri = redirect
+            } else {
+                return link
+            }
         }
+
+        val rawQuery = uri.encodedQuery ?: return uri.toString()
+
+        val filteredQuery = rawQuery
+            .split("&")
+            .filterNot { parameter ->
+                parameter.substringBefore("=") == "fbclid"
+            }
+            .joinToString("&")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("MaterialbookWebView", "Filtered query: $filteredQuery")
+            Log.d(
+                "MaterialbookWebView",
+                "Final URL: ${uri.buildUpon().encodedQuery(filteredQuery.ifEmpty { null }).build()}"
+            )
+        }
+
+        return uri.buildUpon()
+            .encodedQuery(filteredQuery.ifEmpty { null })
+            .build()
+            .toString()
     } catch (_: Exception) {
         return link
     }

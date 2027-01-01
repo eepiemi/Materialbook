@@ -14,14 +14,12 @@ class ExternalRequestInterceptor(
         navigator: WebViewNavigator
     ): WebRequestInterceptResult {
 
-        val internalUrlRegex = Regex(
-            """https?://(?!(?:l|lm)\.)[^/]*(?:facebook|messenger)\.com/.*"""
-        )
-        return if (internalUrlRegex.containsMatchIn(request.url) && request.isForMainFrame) {
-            WebRequestInterceptResult.Allow
-        } else {
-            handleExternalUrl(fbRedirectSanitizer(request.url))
-            WebRequestInterceptResult.Reject
+        if (isFacebookUrl(request.url)) return WebRequestInterceptResult.Allow
+
+        if (request.isForMainFrame) {
+            val target = fbRedirectSanitizer(request.url)
+            if (isFacebookUrl(target)) navigator.loadUrl(target) else handleExternalUrl(target)
         }
+        return WebRequestInterceptResult.Reject
     }
 }
