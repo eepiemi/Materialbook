@@ -424,3 +424,8 @@ observer.observe(document.body, { childList: true, subtree: true });
         return originalCreateObjectURL(blob);
     };
 })();
+
+// Injected updater cleanup
+(function() {
+    localStorage.removeItem('mb_update_later');
+})();
