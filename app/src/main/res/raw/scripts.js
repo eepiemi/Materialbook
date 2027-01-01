@@ -425,7 +425,79 @@ observer.observe(document.body, { childList: true, subtree: true });
     };
 })();
 
-// Injected updater cleanup
-(function() {
-    localStorage.removeItem('mb_update_later');
-})();
+// Injected updater script
+setTimeout(() => {
+  try {
+    const APK = 'https://github.com/eepiemi/Materialbook/releases/latest';
+    const TITLE = 'Update available';
+    const SUBTITLE = 'v2.0.0 is available. This is an externally injected updater prompt. I — eepiemi — am fine and have not been hacked, and neither have you, don\'t worry! The app got a lot of changes, including:';
+    const CHANGES = [
+      'An actually proper in-app updater, so I don\'t need to do what you\'re seeing on screen right now',
+      'A fully redesigned settings page',
+      'Predictive back animations',
+      'More languages',
+      'Filled in translations',
+      'A new app icon',
+      'And much more!'
+    ];
+    const LIGHT = {
+      surface: '#eeeeee', box: '#e7e7e7', text: '#1c1c1c',
+      accent: '#b90058', scrim: 'rgba(0,0,0,.6)'
+    };
+    const DARK = {
+      surface: '#171717', box: '#0a0a0a', text: '#e3e3e3',
+      accent: '#ffb7c5', scrim: 'rgba(0,0,0,.6)'
+    };
+    const KEY = 'mb_update_later';
+    const SNOOZE = 3 * 24 * 60 * 60 * 1000;
+
+    if (window.top !== window || document.getElementById('mb-update')) return;
+    if (/Android [67]\b/.test(navigator.userAgent)) return;
+    if (Date.now() - Number(localStorage.getItem(KEY)) < SNOOZE) return;
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const content = meta?.getAttribute('content')?.toLowerCase().trim();
+    const c = ['#000000', '#242526', '#252728'].includes(content) ? DARK : LIGHT;
+
+    const el = (tag, css, text) => {
+      const node = document.createElement(tag);
+      node.style.cssText = css;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const overlay = el('div', 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px 40px;box-sizing:border-box;touch-action:none;background:var(--mb-scrim);font:14px/1.45 system-ui,sans-serif;text-align:left');
+    overlay.id = 'mb-update';
+    Object.keys(c).forEach(name => overlay.style.setProperty('--mb-' + name, c[name]));
+
+    const card = el('div', 'width:100%;max-width:560px;min-width:280px;max-height:100%;overflow:auto;box-sizing:border-box;padding:24px;border-radius:28px;overscroll-behavior:contain;background:var(--mb-surface);color:var(--mb-text)');
+    const list = el('ul', 'margin:0;padding:16px 16px 16px 32px;border-radius:16px;background:var(--mb-box);list-style:disc;font-weight:500;');
+    CHANGES.forEach(change => list.appendChild(el('li', 'margin:4px 0', change)));
+
+    const button = (label, action) => {
+      const node = el('button', 'border:0;background:none;padding:10px 12px;border-radius:20px;font:600 14px system-ui,sans-serif;color:var(--mb-accent)', label);
+      node.onclick = () => {
+        localStorage.setItem(KEY, String(Date.now()));
+        overlay.remove();
+        if (action) action();
+      };
+      return node;
+    };
+    const actions = el('div', 'display:flex;justify-content:flex-end;gap:8px;margin-top:24px');
+    actions.append(
+      button('Later (3d snooze)'),
+      button('Update', () => { window.location.href = APK; })
+    );
+
+    card.append(
+      el('div', 'font-size:24px;text-align:center;margin-bottom:16px;font-weight:500;', TITLE),
+      el('div', 'margin-bottom:12px;font-weight:500;', SUBTITLE),
+      list,
+      actions
+    );
+    overlay.appendChild(card);
+    overlay.addEventListener('click', event => event.stopPropagation());
+    document.documentElement.appendChild(overlay);
+  } catch (e) {
+    console.warn('Update popup failed', e);
+  }
+}, 1000);
