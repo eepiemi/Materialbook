@@ -97,16 +97,17 @@ enum class InlineStyle { Bold, Italic, Underline, Strikethrough }
 
 private val inlinePattern = Regex(
     listOf(
-        "`([^`]+)`",                                                             // 1 code
-        "\\[([^\\[\\]]+)]\\((https?://[^)\\s]+)\\)",                             // 2 label, 3 url
-        "\\*\\*(.+?)\\*\\*",                                                     // 4 bold
-        "<ins>(.+?)</ins>",                                                      // 5 underline
-        "~~(.+?)~~",                                                             // 6 strikethrough
-        "(?<![\\w*])\\*(?!\\s)([^*]+?)\\*(?![\\w*])",                            // 7 italic
-        "(?<![\\w])_(?!\\s)([^_]+?)_(?![\\w])",                                  // 8 italic
-        "(https?://[^\\s<>()]*[^\\s<>().,;:!?'\"])",                             // 9 bare url (in no world am I gonna seriously send people to a http:// URL so this is sufficient)
-        "(?<![\\w/#&])#(\\d+)\\b",                                               // 10 #number
-        "(?<![\\w/])(?=[0-9a-f]*\\d)(?=[0-9a-f]*[a-f])([0-9a-f]{7,40})(?![\\w])" // 11 bare hash
+        "`([^`]+)`",                                                              // 1 code
+        "\\[([^\\[\\]]+)]\\((https?://[^)\\s]+)\\)",                              // 2 label, 3 url
+        "\\*\\*(.+?)\\*\\*",                                                      // 4 bold
+        "<ins>(.+?)</ins>",                                                       // 5 underline
+        "~~(.+?)~~",                                                              // 6 strikethrough
+        "(?<![\\w*])\\*(?!\\s)([^*]+?)\\*(?![\\w*])",                             // 7 italic
+        "(?<![\\w])_(?!\\s)([^_]+?)_(?![\\w])",                                   // 8 italic
+        "(https?://[^\\s<>()]*[^\\s<>().,;:!?'\"])",                              // 9 bare url (in no world am I gonna seriously send people to a http:// URL so this is sufficient)
+        "(?<![\\w/#&])#(\\d+)\\b",                                                // 10 #number
+        "(?<![\\w/])(?=[0-9a-f]*\\d)(?=[0-9a-f]*[a-f])([0-9a-f]{7,40})(?![\\w])", // 11 bare hash
+        "(?<![\\w@/.])@([A-Za-z0-9][A-Za-z0-9-]{0,38})(?![\\w-])"                 // 12 mention
     ).joinToString("|")
 )
 
@@ -144,8 +145,16 @@ fun parseInline(text: String, repo: String): List<Inline> {
             }
             group(10) != null ->
                 Inline.Reference("#${group(10)}", "https://github.com/$repo/issues/${group(10)}")
-            else -> group(11)!!.let {
+            group(11) != null -> group(11)!!.let {
                 Inline.Reference(it.take(7), "https://github.com/$repo/commit/$it")
+            }
+            else -> group(12)!!.let { name ->
+                Inline.Styled(
+                    InlineStyle.Bold,
+                    listOf(
+                        Inline.Link(listOf(Inline.Text("@$name")), "https://github.com/$name")
+                    )
+                )
             }
         }
         last = match.range.last + 1
